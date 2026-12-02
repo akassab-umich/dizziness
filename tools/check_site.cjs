@@ -59,7 +59,14 @@ assert.throws(
 const questionKinds = new Map(
   window.NEBULA_DATA.questions.map((question) => [question.id, question.kind]),
 );
-const model = window.NEBULA_BANDS;
+let model = window.NEBULA_BANDS;
+if (model.notesUpdate) {
+  model = require("./check_notes_update.cjs")(
+    model,
+    window.NEBULA_DATA.questions,
+  );
+}
+// Earlier fitting constraints apply to the recovered baseline, before explicit overrides.
 if (model.sparseFit) {
   const candidates = require("../web/sparse-rule-candidates.js");
   const byKey = (r) =>

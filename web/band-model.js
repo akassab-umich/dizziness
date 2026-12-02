@@ -1,8 +1,8 @@
 window.NEBULA_BANDS = {
-  "version": "remaining-weighted-classes-2026-11-24",
+  "version": "workshop-notes-2026-12-02",
   "name": "Model",
   "basedOnVersion": "meeting-2-severity-2026-10-28",
-  "method": "Original seven scorecards unchanged; clinically reviewed shared-direction current-question priors with regularized patient calibration for two new classes",
+  "method": "November 24 fitted model plus explicit December 2 workshop overrides; prior fit metadata describes the pre-override model",
   "scoringMode": "net-points",
   "trainedCategories": [
     "Anxiety without PPPD",
@@ -42,11 +42,13 @@ window.NEBULA_BANDS = {
       "category": "BPPV",
       "questionId": "259369",
       "answer": "Minutes",
-      "weight": 8,
+      "weight": 4,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 7
+      "anchorWeight": 7,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "BPPV",
@@ -409,11 +411,13 @@ window.NEBULA_BANDS = {
       "category": "Third Window",
       "questionId": "259369",
       "answer": "Seconds",
-      "weight": 30,
+      "weight": 0,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 25
+      "anchorWeight": 25,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "Third Window",
@@ -749,21 +753,25 @@ window.NEBULA_BANDS = {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "car rides",
-      "weight": 2,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 1
+      "anchorWeight": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "reading",
-      "weight": 2,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 1
+      "anchorWeight": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
@@ -779,111 +787,133 @@ window.NEBULA_BANDS = {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "windshield wipers",
-      "weight": 2,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 1
+      "anchorWeight": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "supermarket aisles, malls, or tunnels",
-      "weight": 2,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 2
+      "anchorWeight": 2,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "restaurants or movie theaters",
-      "weight": 3,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 3
+      "anchorWeight": 3,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "turning your head while walking",
-      "weight": 3,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 2
+      "anchorWeight": 2,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "large crowds/social gatherings",
-      "weight": 1,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 1
+      "anchorWeight": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "watching TV",
-      "weight": 1,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 1
+      "anchorWeight": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "walking on carpeting with a complex pattern",
-      "weight": 2,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 2
+      "anchorWeight": 2,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "working on the computer",
-      "weight": 2,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 1
+      "anchorWeight": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "traffic",
-      "weight": 1,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 1
+      "anchorWeight": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "movement of things around you",
-      "weight": 2,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 1
+      "anchorWeight": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
       "questionId": "259372",
       "answer": "your own movement",
-      "weight": 2,
+      "weight": 6,
       "editable": true,
       "source": "Conservative recalibration of final October workshop points",
       "direction": 1,
-      "anchorWeight": 2
+      "anchorWeight": 2,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "PPPD",
@@ -1143,10 +1173,12 @@ window.NEBULA_BANDS = {
       "category": "Bilateral",
       "questionId": "259361",
       "answer": "Sudden",
-      "weight": -10,
+      "weight": -15,
       "source": "Conservative recalibration of final October workshop points",
       "direction": -1,
-      "anchorWeight": -10
+      "anchorWeight": -10,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "Neuritis",
@@ -1803,8 +1835,8 @@ window.NEBULA_BANDS = {
       "category": "Cardiovascular / Orthostatic",
       "questionId": "259369",
       "answer": "Seconds",
-      "direction": 1,
-      "weight": 5,
+      "direction": -1,
+      "weight": -5,
       "remaining": true,
       "sourceJudgments": [
         {
@@ -1825,7 +1857,9 @@ window.NEBULA_BANDS = {
       "minimum": 5,
       "maximum": 5,
       "priorMagnitude": 5,
-      "frozenForInsufficientCases": false
+      "frozenForInsufficientCases": false,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     },
     {
       "category": "Cardiovascular / Orthostatic",
@@ -2106,6 +2140,116 @@ window.NEBULA_BANDS = {
       "maximum": 7,
       "priorMagnitude": 7,
       "frozenForInsufficientCases": true
+    },
+    {
+      "category": "Cardiovascular / Orthostatic",
+      "questionId": "259367",
+      "answer": "Only 1 episode",
+      "editable": true,
+      "weight": 0,
+      "direction": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "Cardiovascular / Orthostatic",
+      "questionId": "259367",
+      "answer": "2-4 episodes",
+      "editable": true,
+      "weight": 5,
+      "direction": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "Cardiovascular / Orthostatic",
+      "questionId": "259367",
+      "answer": "5-9 episodes",
+      "editable": true,
+      "weight": 8,
+      "direction": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "Cardiovascular / Orthostatic",
+      "questionId": "259367",
+      "answer": "10 or more episodes",
+      "editable": true,
+      "weight": 10,
+      "direction": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "BPPV",
+      "questionId": "259369",
+      "answer": "Days",
+      "editable": true,
+      "weight": -7,
+      "direction": -1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "BPPV",
+      "questionId": "259369",
+      "answer": "Days and can last continuously for weeks",
+      "editable": true,
+      "weight": -7,
+      "direction": -1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "Migraine",
+      "questionId": "259369",
+      "answer": "Minutes",
+      "editable": true,
+      "weight": 0,
+      "direction": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "Schwannoma Hypofunction",
+      "questionId": "259369",
+      "answer": "Hours",
+      "editable": true,
+      "weight": 5,
+      "direction": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "Schwannoma Hypofunction",
+      "questionId": "259369",
+      "answer": "Days",
+      "editable": true,
+      "weight": 5,
+      "direction": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "Schwannoma Hypofunction",
+      "questionId": "259369",
+      "answer": "Days and can last continuously for weeks",
+      "editable": true,
+      "weight": 5,
+      "direction": 1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
+    },
+    {
+      "category": "Anxiety without PPPD",
+      "questionId": "259372",
+      "answer": "supermarket aisles, malls, or tunnels",
+      "editable": true,
+      "weight": -8,
+      "direction": -1,
+      "notesRevision": "2026-12-02",
+      "overrideSource": "December 2 workshop notes"
     }
   ],
   "constraints": {
@@ -2161,5 +2305,410 @@ window.NEBULA_BANDS = {
     "sourceWorkbook": "AI data  pull_11.20.xlsx",
     "method": "Clinically bounded prior-anchored point adjustment; survey directions only; three Cardio cases fit and one Anxiety case descriptive only",
     "evaluation": "All-data descriptive results, not held-out validation; unrecorded labels are proxy negatives."
+  },
+  "notesUpdate": {
+    "date": "2026-12-02",
+    "priorVersion": "remaining-weighted-classes-2026-11-24",
+    "priorMethod": "Original seven scorecards unchanged; clinically reviewed shared-direction current-question priors with regularized patient calibration for two new classes",
+    "baselineRulesSHA256": "e0bc5cfe17773f1dfd4df6ffe12ea1da52efeca050f091ae0b5446bd30d1caba",
+    "method": "Manual workshop point overrides; no retraining",
+    "exactMagnitudesProvidedByNotes": false,
+    "futureQuestionsUsed": false,
+    "changes": [
+      {
+        "category": "Cardiovascular / Orthostatic",
+        "questionId": "259367",
+        "answer": "Only 1 episode",
+        "before": null,
+        "afterWeight": 0,
+        "reason": "More lifetime episodes give more cardiovascular support."
+      },
+      {
+        "category": "Cardiovascular / Orthostatic",
+        "questionId": "259367",
+        "answer": "2-4 episodes",
+        "before": null,
+        "afterWeight": 5,
+        "reason": "More lifetime episodes give more cardiovascular support."
+      },
+      {
+        "category": "Cardiovascular / Orthostatic",
+        "questionId": "259367",
+        "answer": "5-9 episodes",
+        "before": null,
+        "afterWeight": 8,
+        "reason": "More lifetime episodes give more cardiovascular support."
+      },
+      {
+        "category": "Cardiovascular / Orthostatic",
+        "questionId": "259367",
+        "answer": "10 or more episodes",
+        "before": null,
+        "afterWeight": 10,
+        "reason": "More lifetime episodes give more cardiovascular support."
+      },
+      {
+        "category": "Cardiovascular / Orthostatic",
+        "questionId": "259369",
+        "answer": "Seconds",
+        "before": {
+          "category": "Cardiovascular / Orthostatic",
+          "questionId": "259369",
+          "answer": "Seconds",
+          "direction": 1,
+          "weight": 5,
+          "remaining": true,
+          "sourceJudgments": [
+            {
+              "reviewer": "Michelle",
+              "direction": 1,
+              "status": "rated",
+              "importance": 0.65
+            },
+            {
+              "reviewer": "Katie",
+              "direction": 1,
+              "status": "rated",
+              "importance": 0.35
+            }
+          ],
+          "medicalSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9249281/",
+          "source": "Clinically reviewed current question; Michelle/Katie directions weighted 65/35; no Ali vote",
+          "minimum": 5,
+          "maximum": 5,
+          "priorMagnitude": 5,
+          "frozenForInsufficientCases": false
+        },
+        "afterWeight": -5,
+        "reason": "Change seconds from positive to negative, as requested."
+      },
+      {
+        "category": "BPPV",
+        "questionId": "259369",
+        "answer": "Minutes",
+        "before": {
+          "category": "BPPV",
+          "questionId": "259369",
+          "answer": "Minutes",
+          "weight": 8,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 7
+        },
+        "afterWeight": 4,
+        "reason": "Minutes receive half of the existing 8-point seconds rule."
+      },
+      {
+        "category": "BPPV",
+        "questionId": "259369",
+        "answer": "Days",
+        "before": null,
+        "afterWeight": -7,
+        "reason": "Hours and longer all receive a duration penalty."
+      },
+      {
+        "category": "BPPV",
+        "questionId": "259369",
+        "answer": "Days and can last continuously for weeks",
+        "before": null,
+        "afterWeight": -7,
+        "reason": "Hours and longer all receive a duration penalty."
+      },
+      {
+        "category": "Third Window",
+        "questionId": "259369",
+        "answer": "Seconds",
+        "before": {
+          "category": "Third Window",
+          "questionId": "259369",
+          "answer": "Seconds",
+          "weight": 30,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 25
+        },
+        "afterWeight": 0,
+        "reason": "Interpret seconds-only-for-BPPV as removing Third Window seconds support."
+      },
+      {
+        "category": "Migraine",
+        "questionId": "259369",
+        "answer": "Minutes",
+        "before": null,
+        "afterWeight": 0,
+        "reason": "Minutes stay neutral; the note does not request a negative migraine rule."
+      },
+      {
+        "category": "Schwannoma Hypofunction",
+        "questionId": "259369",
+        "answer": "Hours",
+        "before": null,
+        "afterWeight": 5,
+        "reason": "Longer durations give modest Schwannoma support; short durations stay neutral."
+      },
+      {
+        "category": "Schwannoma Hypofunction",
+        "questionId": "259369",
+        "answer": "Days",
+        "before": null,
+        "afterWeight": 5,
+        "reason": "Longer durations give modest Schwannoma support; short durations stay neutral."
+      },
+      {
+        "category": "Schwannoma Hypofunction",
+        "questionId": "259369",
+        "answer": "Days and can last continuously for weeks",
+        "before": null,
+        "afterWeight": 5,
+        "reason": "Longer durations give modest Schwannoma support; short durations stay neutral."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "car rides",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "car rides",
+          "weight": 2,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 1
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "reading",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "reading",
+          "weight": 2,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 1
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "windshield wipers",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "windshield wipers",
+          "weight": 2,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 1
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "supermarket aisles, malls, or tunnels",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "supermarket aisles, malls, or tunnels",
+          "weight": 2,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 2
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "restaurants or movie theaters",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "restaurants or movie theaters",
+          "weight": 3,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 3
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "turning your head while walking",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "turning your head while walking",
+          "weight": 3,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 2
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "large crowds/social gatherings",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "large crowds/social gatherings",
+          "weight": 1,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 1
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "watching TV",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "watching TV",
+          "weight": 1,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 1
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "walking on carpeting with a complex pattern",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "walking on carpeting with a complex pattern",
+          "weight": 2,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 2
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "working on the computer",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "working on the computer",
+          "weight": 2,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 1
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "traffic",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "traffic",
+          "weight": 1,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 1
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "movement of things around you",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "movement of things around you",
+          "weight": 2,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 1
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "PPPD",
+        "questionId": "259372",
+        "answer": "your own movement",
+        "before": {
+          "category": "PPPD",
+          "questionId": "259372",
+          "answer": "your own movement",
+          "weight": 2,
+          "editable": true,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": 1,
+          "anchorWeight": 2
+        },
+        "afterWeight": 6,
+        "reason": "Strengthen existing visual/motion activity evidence without adding new questions."
+      },
+      {
+        "category": "Anxiety without PPPD",
+        "questionId": "259372",
+        "answer": "supermarket aisles, malls, or tunnels",
+        "before": null,
+        "afterWeight": -8,
+        "reason": "Apply the requested anxiety penalty for supermarket/mall/tunnel provocation; other motion options stay neutral for anxiety."
+      },
+      {
+        "category": "Bilateral",
+        "questionId": "259361",
+        "answer": "Sudden",
+        "before": {
+          "category": "Bilateral",
+          "questionId": "259361",
+          "answer": "Sudden",
+          "weight": -10,
+          "source": "Conservative recalibration of final October workshop points",
+          "direction": -1,
+          "anchorWeight": -10
+        },
+        "afterWeight": -15,
+        "reason": "Make sudden onset more negative than -10 points."
+      }
+    ]
   }
 };

@@ -1,3 +1,24 @@
+# Current update — December 2 workshop notes
+
+The deployed scorecard applies explicit manual overrides to the November 24 eleven-class model. No new patient fitting or questionnaire edits occur. `web/band-model.js` records the before/after values, reasons and baseline rules hash in `notesUpdate`. Its earlier fitting metadata is historical; the previous nine-class freeze and older workshop radius do not restrict these explicitly requested overrides. Untouched rules retain their original constraints.
+
+```bash
+node tools/apply_december_notes.cjs /absolute/path/to/pre-december-notes/band-model.js
+node tools/check_site.cjs
+node tools/test_assessment.cjs
+node tools/evaluate_current_model.cjs
+```
+
+The application tool accepts only the November 24 baseline, so applying it again cannot compound changes. Keep the original under the parent research project's `archive/pre-december-notes-2026-12-02/`. The evaluator reads the current local JSON folder by default, verifies scoring on every profile, and writes `private-results/december-notes-comparison.json`. A different cohort folder can be passed to `evaluate_december_notes.cjs` explicitly. Never commit these patient-level results.
+
+`check_site.cjs` validates each declared override, reconstructs the exact original rules and checks their SHA256 before running the older baseline constraints. This makes the exceptions explicit without silently relaxing unrelated rules. Do not run an older trainer over the deployed model unless deliberately replacing this workshop revision.
+
+Exact point choices and interpretation of ambiguous notes are documented in [DECEMBER_NOTES.md](DECEMBER_NOTES.md).
+
+---
+
+## Previous method — reference only
+
 # Current update — remaining two classes (November 24)
 
 The current model has eleven categories. The latest changes affect ONLY Cardiovascular / Orthostatic and Anxiety without PPPD. All nine previous scorecards remain byte-for-byte unchanged. Unspecified Hypofunction remains unscored. Only existing questionnaire questions enter scoring; proposed questions remain assessment-only. The Hypofunction parent/subtype workflow is not activated.
