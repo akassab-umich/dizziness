@@ -472,3 +472,14 @@
   flex-basis: 100%;
   color: var(--muted);
 }
+
+/* Ali uses a second upper lane so equal ratings keep all names readable. */
+.assessment-slider:has(.reviewer-ali) {
+  margin-top: 42px;
+}
+.reviewer-ali .reviewer-name {
+  bottom: 32px;
+}
+.reviewer-ali .reviewer-dash {
+  top: -29px;
+}

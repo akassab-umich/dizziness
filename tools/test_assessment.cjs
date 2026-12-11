@@ -128,7 +128,8 @@ console.log(
 );
 
 const reviews = require("../web/assessment-reviews.js");
-assert.equal(reviews.length, 22);
+assert.equal(reviews.length, 31);
+assert.equal(reviews.filter((r) => r.reviewer === "Ali").length, 9);
 assert.equal(reviews.filter((r) => r.reviewer === "Katie").length, 11);
 assert.equal(reviews.filter((r) => r.reviewer === "Michelle").length, 11);
 for (const review of reviews) {

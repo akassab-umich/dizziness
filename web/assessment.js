@@ -35,7 +35,7 @@
             const status = rating.sliderAdjusted
               ? meaning(rating.significance)
               : "Left at center; slider was not adjusted";
-            return `<span class="reviewer-mark ${review.reviewer === "Katie" ? "reviewer-above" : "reviewer-below"} ${fraction < 0.15 ? "reviewer-start" : fraction > 0.85 ? "reviewer-end" : ""} ${rating.sliderAdjusted ? "" : "reviewer-untouched"}" style="left:${position}" title="${escape(review.reviewer + ": " + status)}"><span class="reviewer-name">${escape(review.reviewer)}</span><span class="reviewer-dash"></span></span>`;
+            return `<span class="reviewer-mark ${review.reviewer === "Ali" ? "reviewer-above reviewer-ali" : review.reviewer === "Katie" ? "reviewer-above" : "reviewer-below"} ${fraction < 0.15 ? "reviewer-start" : fraction > 0.85 ? "reviewer-end" : ""} ${rating.sliderAdjusted ? "" : "reviewer-untouched"}" style="left:${position}" title="${escape(review.reviewer + ": " + status)}"><span class="reviewer-name">${escape(review.reviewer)}</span><span class="reviewer-dash"></span></span>`;
           }),
       )
       .join("");

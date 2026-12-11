@@ -65,7 +65,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the editing and review workflow.
 
 ### Team reference marks
 
-Assignment sliders display the returned assessments from Katie (above the track) and Michelle (below). These marks never initialize or modify the editable ratings or patient scoring. Dashed gray marks indicate a slider left at center without an adjustment; hover the name for that distinction. Missing assessments have no marks. Exports still contain only the current reviewer's ratings and fixed model references.
+Assignment sliders display the returned assessments from Katie (above the track), Michelle (below), and Ali (in a second upper lane to keep overlapping names readable). These marks never initialize or modify the editable ratings or patient scoring. Dashed gray marks indicate a slider left at center without an adjustment; hover the name for that distinction. Missing assessments have no marks. Exports still contain only the current reviewer's ratings and fixed model references.
 
 Rebuild the display-only references with `python3 tools/build_assessment_reviews.py /path/to/first.zip /path/to/second.zip`. Only first names, diagnosis IDs and answer ratings are published; original ZIP files remain outside the repository.
 

@@ -25,6 +25,7 @@ for archive in args.archives:
         assert reviewer in (
             "Katie",
             "Michelle",
+            "Ali",
         ), "Review display placement for new reviewers"
         key = (reviewer, data["diagnosis"]["id"])
         assert key not in seen, "Duplicate reviewer/diagnosis export"
