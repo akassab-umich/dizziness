@@ -85,7 +85,7 @@
     );
     const existing = !!core.diagnoses.find((d) => d.id === state.diagnosisId)
       .modelCategory;
-    const displayed = existing ? questions.filter((q) => q.future) : questions;
+    const displayed = questions;
     byId("assessment-reference-note").hidden = !existing;
     byId("assessment-count").textContent =
       `${displayed.length} questions · ${displayed.reduce((sum, q) => sum + q.options.length, 0)} answer options`;
@@ -142,10 +142,7 @@
     name.textContent = diagnosis.name;
     const detail = document.createElement("span");
     detail.className = "diagnosis-tile-detail";
-    const count = diagnosis.modelCategory
-      ? questions.filter((q) => q.future).length
-      : questions.length;
-    detail.textContent = `${count} ${diagnosis.modelCategory ? "proposed questions" : "questions"}`;
+    detail.textContent = `${questions.length} questions`;
     tile.append(name, detail);
     const completed = document.createElement("span");
     completed.className = "diagnosis-tile-completed";
