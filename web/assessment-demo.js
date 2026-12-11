@@ -124,27 +124,15 @@
     byId("results-file").textContent = core.filename(result);
   }
   function explain(category) {
-    const result = state.result,
-      groups = new Map();
-    byId("explanation-title").textContent = `Why these points? · ${category}`;
-    for (const rule of model.rules.filter(
-      (r) =>
-        r.category === category &&
-        r.weight &&
-        scoring.matched(r, result.answers),
-    )) {
-      if (!groups.has(rule.questionId)) groups.set(rule.questionId, []);
-      groups.get(rule.questionId).push(rule);
-    }
+    const explanation = window.NebulaScoreExplanation.build(
+      model.rules,
+      state.result.answers,
+      data.questions,
+      category,
+    );
+    byId("explanation-title").textContent = `Score breakdown · ${category}`;
     byId("demo-explanation").innerHTML =
-      [...groups]
-        .map(([id, rules]) => {
-          const q = questions.find((q) => q.id === id),
-            total = rules.reduce((n, r) => n + r.weight, 0);
-          return `<article class="demo-explanation-question"><h4>${escape(q?.prompt || id)}</h4>${rules.map((r) => `<div class="demo-contribution"><span>${escape(r.answer)}</span><b class="${color(r.weight)}">${points(r.weight)}</b></div>`).join("")}<div class="demo-contribution"><strong>Question total</strong><b class="${color(total)}">${points(total)}</b></div></article>`;
-        })
-        .join("") ||
-      "<p>No selected answers added or removed points for this class.</p>";
+      window.NebulaScoreExplanation.render(explanation);
     byId("demo-scores")
       .querySelectorAll("[data-category]")
       .forEach((b) =>

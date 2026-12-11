@@ -207,25 +207,6 @@
 .demo-negative {
   color: #d00000;
 }
-.demo-explanation-question {
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-.demo-explanation-question h4 {
-  font-size: 16px;
-  margin: 0 0 12px;
-  line-height: 1.5;
-}
-.demo-contribution {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 10px 0;
-  line-height: 1.4;
-}
-.demo-contribution b {
-  white-space: nowrap;
-}
 .demo-page dialog {
   max-width: 520px;
   width: calc(100% - 32px);
@@ -271,5 +252,34 @@
   .target-result {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+.result-explanation .explanation-question h3 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.result-explanation .answer-comparison {
+  font-size: 14px;
+}
+.result-explanation {
+  min-width: 0;
+}
+@media (max-width: 420px) {
+  .result-explanation {
+    padding: 12px;
+  }
+  .result-explanation .explanation-question {
+    padding: 10px;
+  }
+  .result-explanation .answer-comparison {
+    font-size: 12px;
+  }
+  .explanation-totals {
+    gap: 8px;
+    padding: 10px;
+  }
+  .explanation-totals strong {
+    font-size: 18px;
   }
 }

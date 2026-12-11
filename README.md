@@ -38,11 +38,11 @@ Read [the tools guide](docs/TOOLS.md) before processing or retraining. Retrainin
 
 Open `assessment.html`. Enter a first name and the usual access code, choose **BPPV** or **Meniere’s**, then answer the current questionnaire. No patient file or slider assessment is needed. The active model and main classifier are unchanged.
 
-Submit automatically opens a results page, focuses the chosen class's explanation, and starts a JSON download. A reminder asks the participant to email the file to Ali. The results show all classes ranked by raw points; clicking a class shows the selected answers that added or removed its points. Download again, retake the same case, or choose the other case from the results page. Answers stay in memory only and are never uploaded.
+Submit automatically opens a results page, focuses the chosen class's explanation, and starts a JSON download. A reminder asks the participant to email the file to Ali. The results show all classes ranked by raw points; clicking a class shows the same full expected-versus-answered tables as the main classifier, including unmatched and unanswered rules, potential signed points, applied points and question totals. Download again, retake the same case, or choose the other case from the results page. Answers stay in memory only and are never uploaded.
 
 The JSON contains the participant first name, selected demo case, full question wording and options, selected answers (including explicitly unanswered questions), model/questionnaire versions, export time, and ranked point scores. The selected case is labeled as a demo assignment, not an independently verified diagnosis. There is no live scoring before submission. Proposed future questions are excluded.
 
-`assessment-demo-core.js` builds exports; `assessment-demo.js` controls the page. `node tools/test_demo.cjs` checks exports and shared-model score parity. The previous slider Assignment and all its dependencies are backed up locally outside Git at `archive/assignment-before-demo-2026-12-11/web/`. Its source modules and tests remain in the repository for reference, but are not loaded by the demo page.
+`score-explanation.js` is the shared comparison renderer for both pages. `node tools/test_score_explanation.cjs` checks multi-answer alignment, missing answers, potential points and conditional scoring. `assessment-demo-core.js` builds exports; `assessment-demo.js` controls the page. `node tools/test_demo.cjs` checks exports and shared-model score parity. The previous slider Assignment and all its dependencies are backed up locally outside Git at `archive/assignment-before-demo-2026-12-11/web/`. Its source modules and tests remain in the repository for reference, but are not loaded by the demo page.
 
 ## Docker
 
