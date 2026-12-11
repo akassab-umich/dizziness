@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Review question and answer significance for new dizziness diagnosis classes."
+      content="BPPV and Meniere’s demo case questionnaire."
     />
     <title>Assignment · Dizziness Triage</title>
-    <link rel="stylesheet" href="styles.css?v=assignment-20261119" />
-    <link rel="stylesheet" href="assessment.css?v=ali-marks-20261211" />
+    <link rel="stylesheet" href="styles.css?v=eleven-classes-20261124" />
+    <link rel="stylesheet" href="assessment-demo.css?v=demo-20261211" />
   </head>
-  <body class="assessment-page auth-locked">
+  <body class="demo-page auth-locked">
     <section
       id="access-gate"
       class="access-gate"
       aria-labelledby="access-title"
     >
-      <form id="assessment-login" class="access-card">
+      <form id="demo-login" class="access-card">
         <img
           class="access-brand-logo"
           src="assets/michigan-medicine-logo.png"
@@ -27,7 +27,7 @@
         />
         <p class="eyebrow">Dizziness Triage</p>
         <h1 id="access-title">Assignment</h1>
-        <p>Review which answers support each diagnosis.</p>
+        <p>Complete a BPPV or Meniere’s demo case.</p>
         <label for="first-name">First name</label>
         <input
           id="first-name"
@@ -36,9 +36,9 @@
           required
           autofocus
         />
-        <label for="assessment-code">Access code</label>
+        <label for="demo-code">Access code</label>
         <input
-          id="assessment-code"
+          id="demo-code"
           type="password"
           autocomplete="current-password"
           required
@@ -47,8 +47,8 @@
         <button type="submit" class="primary">Continue</button>
       </form>
     </section>
-    <div id="assessment-app" hidden>
-      <header class="assessment-header">
+    <div id="demo-app" hidden>
+      <header class="demo-header">
         <div class="app-brand">
           <img
             src="assets/michigan-medicine-logo.png"
@@ -61,84 +61,101 @@
             <h1>Assignment</h1>
           </div>
         </div>
-        <div class="assessment-header-actions">
-          <span id="reviewer-name"></span
-          ><a class="assignment-link" href="index.html">Questionnaire</a>
-        </div>
+        <span id="participant-name"></span>
       </header>
-      <main class="assessment-main">
-        <section id="assessment-menu" aria-labelledby="assessment-menu-title">
-          <h2 id="assessment-menu-title" tabindex="-1">Choose a diagnosis</h2>
+      <main class="demo-main">
+        <section id="case-menu" aria-labelledby="menu-title">
+          <p class="eyebrow">Demo cases</p>
+          <h2 id="menu-title" tabindex="-1">Which case are you completing?</h2>
           <p>
-            Select a diagnosis to begin. Download your JSON file before
-            returning to this menu. Progress is not saved on this site.
+            Choose a case, answer the questionnaire, and submit to see its
+            scores and download your answers.
           </p>
-          <div id="diagnosis-tiles" class="diagnosis-tiles"></div>
+          <div class="case-tiles">
+            <button class="case-tile" data-case="bppv">
+              <strong>BPPV</strong><span>Start this case →</span>
+            </button>
+            <button class="case-tile" data-case="menieres">
+              <strong>Meniere’s</strong><span>Start this case →</span>
+            </button>
+          </div>
         </section>
-        <div id="assessment-workspace" hidden>
-          <section class="assessment-intro panel">
-            <p>
-              For each possible answer, move the slider left if it argues
-              against this diagnosis, or right if it supports it. The center
-              means no effect.
-            </p>
-            <div class="assessment-scale">
-              <span>Against</span><span>No effect</span><span>For</span>
+        <section id="questionnaire-page" hidden aria-labelledby="case-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Demo questionnaire</p>
+              <h2 id="case-title" tabindex="-1"></h2>
             </div>
-            <p id="assessment-reference-note" class="assessment-hint" hidden>
-              Existing questions show fixed model sliders for reference. Please rate the proposed questions below.
-            </p>
-            <p id="draft-status" class="assessment-hint" role="status">
-              Progress is not saved on this site. Download your JSON file before
-              leaving.
-            </p>
-          </section>
-          <section id="assessment-content" aria-labelledby="assessment-title">
-            <div class="assessment-heading">
-              <h2 id="assessment-title"></h2>
-              <p id="assessment-count"></p>
-            </div>
-            <div id="assessment-questions"></div>
-            <footer class="assessment-footer panel">
-              <div>
-                <h2>Save your assessment</h2>
-                <p>Download the ratings for this diagnosis as a JSON file.</p>
-              </div>
-              <div class="assessment-footer-actions">
-                <button id="assessment-export" class="primary">
-                  Export JSON
-                </button>
-                <button id="assessment-back-menu">Back to main menu</button>
-              </div>
-              <p id="export-status" role="status"></p>
+            <button id="change-case" type="button">Choose another case</button>
+          </div>
+          <p>
+            Select the answers for this case. Scores will appear after you
+            submit.
+          </p>
+          <form id="demo-questionnaire">
+            <div id="demo-questions"></div>
+            <footer class="demo-footer panel">
+              <span id="answer-count" role="status"></span
+              ><button id="submit-case" type="submit" class="primary">
+                Submit &amp; see results
+              </button>
             </footer>
-          </section>
-        </div>
+          </form>
+        </section>
+        <section id="results-page" hidden aria-labelledby="results-title">
+          <aside class="ali-note">
+            <strong>Note from Ali:</strong> A JSON file should have downloaded.
+            Please email it to me, or retake this case if you need to change
+            your answers.
+          </aside>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Demo results</p>
+              <h2 id="results-title" tabindex="-1"></h2>
+            </div>
+            <span id="results-file"></span>
+          </div>
+          <div id="target-result" class="target-result panel"></div>
+          <div class="results-grid">
+            <section class="panel result-list">
+              <h3>Model scores</h3>
+              <div id="demo-scores"></div>
+            </section>
+            <section class="panel result-explanation">
+              <h3 id="explanation-title"></h3>
+              <div id="demo-explanation"></div>
+            </section>
+          </div>
+          <footer class="demo-footer panel">
+            <button id="download-again" class="primary">
+              Download JSON again</button
+            ><button id="retake-case">Retake this case</button
+            ><button id="back-menu">Choose another case</button>
+          </footer>
+        </section>
       </main>
     </div>
-    <dialog
-      id="assessment-exit-dialog"
-      aria-labelledby="assessment-exit-title"
-      aria-describedby="assessment-exit-message"
-    >
-      <h2 id="assessment-exit-title">Return to main menu?</h2>
-      <p id="assessment-exit-message">
-        (Note from Ali: I cannot detect whether you downloaded your answers to
-        your computer. Please download your JSON file before returning to the
-        menu, because your progress is not saved.)
+    <dialog id="download-reminder" aria-labelledby="reminder-title">
+      <h2 id="reminder-title">Note from Ali</h2>
+      <p>
+        A JSON file should have downloaded. Please email it to me, or retake
+        this case if you need to change your answers.
       </p>
-      <div class="assessment-exit-actions">
-        <button id="assessment-stay" autofocus>Cancel</button>
-        <button id="assessment-confirm-exit" class="primary">Confirm</button>
+      <button id="view-results" class="primary" autofocus>View results</button>
+    </dialog>
+    <dialog id="leave-case" aria-labelledby="leave-title">
+      <h2 id="leave-title">Choose another case?</h2>
+      <p>Your current answers will be cleared.</p>
+      <div class="dialog-actions">
+        <button id="keep-case" autofocus>Keep answering</button
+        ><button id="confirm-leave" class="primary">Choose another case</button>
       </div>
     </dialog>
     <script src="access.js?v=20261119"></script>
     <script src="questionnaire-data.js?v=20261119"></script>
-    <script src="assessment-questions.js?v=20261119"></script>
     <script src="model-core.js?v=site-42"></script>
     <script src="band-model.js?v=workshop-notes-20261202"></script>
-    <script src="assessment-core.js?v=class-dots-20261124"></script>
-    <script src="assessment-reviews.js?v=ali-marks-20261211"></script>
-    <script src="assessment.js?v=all-questions-20261211"></script>
+    <script src="assessment-demo-core.js?v=demo-20261211"></script>
+    <script src="assessment-demo.js?v=demo-20261211"></script>
   </body>
 </html>

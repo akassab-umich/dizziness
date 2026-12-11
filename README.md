@@ -34,19 +34,15 @@ Install the optional processing dependencies with `python3 -m pip install -r req
 
 Read [the tools guide](docs/TOOLS.md) before processing or retraining. Retraining is an explicit action; editing questions or importing a case never retrains the model automatically.
 
-## Assignment page
+## Assignment demo
 
-Open `assessment.html`, or choose **Assignment** in the main app. Enter a first name and the same project access code, then select a diagnosis. Every diagnosis shows all 33 current questions and the 12 proposed questions. For the seven original classes, current-question sliders show fixed model references; proposed-question sliders remain editable. Current model references are retained separately in the JSON export. Diagnoses without scoring rules allow all answer sliders to be rated. Every existing multiple-choice question and answer is shown on one page, followed by the 12 agreed proposed questions in plain cards with a blue **(New Question, not yet in Epic)** annotation beside the question. The proposed free-text question has no answer sliders. Each answer is shown with an independent red-to-green significance slider centered on no effect. Numeric ratings and scale limits are hidden from the assessment interface; the underlying values are retained in the export.
+Open `assessment.html`. Enter a first name and the usual access code, choose **BPPV** or **Meniere’s**, then answer the current questionnaire. No patient file or slider assessment is needed. The active model and main classifier are unchanged.
 
-After sign-in, the main menu shows a tile for each diagnosis. Choose one to open its assessment. Progress stays only in page memory and is not saved in browser storage. Export a JSON file before leaving. **Back to main menu** opens a reminder; **Cancel** keeps the assessment, while **Confirm** clears it and returns to the tiles. The reminder explains that the site cannot detect whether a download was saved. Starting that diagnosis again begins a new assessment.
+Submit automatically opens a results page, focuses the chosen class's explanation, and starts a JSON download. A reminder asks the participant to email the file to Ali. The results show all classes ranked by raw points; clicking a class shows the selected answers that added or removed its points. Download again, retake the same case, or choose the other case from the results page. Answers stay in memory only and are never uploaded.
 
-The downloaded file is named `FirstName_Diagnosis.json` and contains question IDs, wording, answers, signed ratings, questionnaire revision, and export time. `sliderAdjusted` distinguishes a slider that was moved (including deliberately returned to zero) from one left untouched. Assessments do not automatically alter the triage model.
+The JSON contains the participant first name, selected demo case, full question wording and options, selected answers (including explicitly unanswered questions), model/questionnaire versions, export time, and ranked point scores. The selected case is labeled as a demo assignment, not an independently verified diagnosis. There is no live scoring before submission. Proposed future questions are excluded.
 
-Exports mark each question as `current` or `future-implementation` and include the proposal revision. Proposed question IDs are local assessment identifiers, not assigned clinical question IDs. They do not appear in the patient questionnaire or model.
-
-For existing classes, model points are clipped to the hidden -10 to +10 slider range for reference. The export retains exact `modelPoints` and any conditional exceptions in `modelRules`. Fixed values ignore draft or user-supplied edits. `reviewerRatings` contains only editable responses; `collectionScope` is `future-questions-only` for existing diagnoses and `all-questions` for new diagnoses. This separates model references from new team judgments.
-
-Run `node tools/test_assessment.cjs` to check export completeness, signed ratings, filenames, and diagnosis identities.
+`assessment-demo-core.js` builds exports; `assessment-demo.js` controls the page. `node tools/test_demo.cjs` checks exports and shared-model score parity. The previous slider Assignment and all its dependencies are backed up locally outside Git at `archive/assignment-before-demo-2026-12-11/web/`. Its source modules and tests remain in the repository for reference, but are not loaded by the demo page.
 
 ## Docker
 
@@ -63,7 +59,7 @@ The access-code screen is a convenience gate; browser source and model files are
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the editing and review workflow.
 
-### Team reference marks
+### Archived slider Assignment reference marks
 
 Assignment sliders display the returned assessments from Katie (above the track), Michelle (below), and Ali (in a second upper lane to keep overlapping names readable). These marks never initialize or modify the editable ratings or patient scoring. Dashed gray marks indicate a slider left at center without an adjustment; hover the name for that distinction. Missing assessments have no marks. Exports still contain only the current reviewer's ratings and fixed model references.
 
