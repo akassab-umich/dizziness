@@ -22,6 +22,10 @@ Open http://127.0.0.1:8765/. Use the project access code. You can answer questio
 | `data/`            | Your local patient files; ignored by Git                  |
 | `private-results/` | Local training inputs and patient results; ignored by Git |
 
+Short question-navigation topics live in `web/question-labels.js`; the full prompt remains available on hover and in the questionnaire. Labels wrap instead of being truncated.
+
+The classifier layout is in `web/classifier.css`, scoped to the main page so Assignment styling stays independent. Diagnosis cards open a rounded, animated native dialog; Escape and the close button restore focus to the selected class. Reduced-motion preferences disable the animation.
+
 Start with `web/app.js` to understand question navigation and scoring. `web/case-import.js` maps patient JSON into answers. `web/model-core.js` computes points. `web/research.js` builds the explanation dialogs. `web/question-viewer.js` handles the second viewer.
 
 The website uses **Model** in `web/band-model.js`, with eleven supported classes. The current version applies the December 2 workshop notes to the November 24 fitted model. These are documented manual point changes, not a new training run. Only existing questions score patients. Previous fitting metadata describes the baseline before these overrides. See `docs/DECEMBER_NOTES.md` for the exact changes and `docs/TOOLS.md` for the current commands.

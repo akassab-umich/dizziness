@@ -1,0 +1,613 @@
+/* Classifier layout and interactions. Shared scoring and Assignment are unchanged. */
+.classifier-page {
+  --page: #f3f6fa;
+  --line: #dde5ee;
+  height: 100dvh;
+  overflow: hidden;
+}
+.classifier-page .window-shell {
+  height: 100dvh;
+  min-height: 0;
+}
+.classifier-page main {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 22px 20px;
+}
+.classifier-page .view.active {
+  height: 100%;
+}
+.classifier-page .panel {
+  border-radius: 16px;
+}
+.classifier-page button,
+.classifier-page .assignment-link {
+  border-radius: 8px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.classifier-page button:focus-visible,
+.classifier-page a:focus-visible {
+  outline: 3px solid var(--um-maize);
+  outline-offset: 3px;
+}
+.classifier-page .view-header {
+  gap: 16px;
+  margin: 0 0 14px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.classifier-page .app-brand {
+  gap: 14px;
+}
+.classifier-page .app-brand img {
+  width: 104px;
+  height: 66px;
+}
+.classifier-page .view-header h1 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.classifier-page .viewer-switch {
+  gap: 3px;
+  padding: 4px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.classifier-page .viewer-switch button,
+.classifier-page .viewer-switch .assignment-link {
+  padding: 10px 14px;
+}
+.classifier-page .viewer-switch .assignment-link {
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+}
+.classifier-page .viewer-switch .assignment-link:hover {
+  background: #edf3f9;
+}
+.classifier-page .header-actions {
+  gap: 9px;
+}
+.classifier-page .header-actions button {
+  min-height: 40px;
+  background: white;
+  border-color: #cbd7e3;
+}
+.classifier-page .header-actions button:hover {
+  background: #edf3f9;
+}
+.classifier-page .header-actions .primary {
+  background: var(--um-blue);
+  color: white;
+  border-color: var(--um-blue);
+}
+.classifier-page .header-actions .primary:hover {
+  background: var(--um-blue-dark);
+}
+.classifier-page .patient-strip {
+  gap: 18px;
+  padding: 11px 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.classifier-page .case-detail > span {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+.classifier-page .case-detail input,
+.classifier-page .case-detail select {
+  border-radius: 7px;
+  border-color: #d4dfe9;
+  min-height: 35px;
+}
+.classifier-page #case-source {
+  flex-shrink: 0;
+  padding-block: 0 10px !important;
+  color: var(--muted);
+}
+.classifier-page #case-source:empty {
+  display: none;
+}
+.classifier-page .questionnaire-grid {
+  grid-template-columns: 230px minmax(300px, 1fr) minmax(340px, 400px);
+  gap: 18px;
+}
+.classifier-page .question-list-panel {
+  display: block;
+  height: auto;
+  padding: 8px;
+  scrollbar-width: thin;
+}
+.classifier-page .question-list {
+  padding: 0;
+}
+.classifier-page .question-link {
+  grid-template-columns: 16px 28px minmax(0, 1fr);
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 9px;
+  padding: 11px 8px;
+  margin: 0 0 4px;
+  min-height: 44px;
+}
+.classifier-page .question-link.active {
+  border-left-color: var(--um-maize);
+  box-shadow: none;
+}
+.classifier-page .question-link em {
+  font-size: 13px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: normal;
+  word-break: normal;
+  line-height: 1.4;
+}
+.classifier-page .question-panel {
+  height: auto;
+  padding: 24px 24px 20px;
+}
+.classifier-page .question-status {
+  align-items: center;
+  font-size: 12px;
+  gap: 12px;
+}
+.classifier-page #answer-state {
+  border-radius: 99px;
+  padding: 5px 9px;
+  background: #f0f4f8;
+  white-space: nowrap;
+}
+.classifier-page .question-panel h2 {
+  font-size: clamp(20px, 1.65vw, 25px);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin: 24px 0 22px;
+  color: var(--um-blue);
+}
+.classifier-page .answer-options {
+  gap: 10px;
+  padding: 2px 6px 6px 1px;
+  scrollbar-width: thin;
+}
+.classifier-page .choice {
+  align-items: center;
+  min-height: 48px;
+  border: 1px solid #e2e8ef;
+  border-radius: 11px;
+  padding: 12px 14px;
+  background: #fbfcfe;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.classifier-page .choice:hover {
+  border-color: #9aafc5;
+  background: #f0f5fa;
+}
+.classifier-page .choice:has(input:checked) {
+  border-color: #217346;
+  background: #e3f2e7;
+  color: #14532d;
+}
+.classifier-page .choice:has(input:focus-visible) {
+  outline: 3px solid var(--um-maize);
+  outline-offset: 2px;
+}
+.classifier-page .choice input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.classifier-page .choice span {
+  font-size: 15px;
+}
+.classifier-page .question-controls {
+  padding-top: 18px;
+  gap: 10px;
+}
+.classifier-page .question-controls button {
+  min-height: 40px;
+}
+
+/* The outer frame and the individual class cards both have their own padding. */
+.classifier-page .score-comparison {
+  grid-column: auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+}
+.classifier-page .score-comparison .score-panel {
+  padding: 16px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.classifier-page .score-comparison .score-panel h2 {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  margin: 1px 0 13px;
+  line-height: 1.3;
+}
+.classifier-page .score-comparison #score-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 5px;
+  min-height: 0;
+}
+.classifier-page .score-comparison .score-row {
+  justify-content: center;
+  padding: 4px 11px;
+  margin: 0;
+  border: 1px solid #e5ebf2;
+  border-radius: 10px;
+  background: #f8fafd;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+.classifier-page .score-comparison .score-row:hover {
+  background: #edf3fa;
+  border-color: #a4b9cf;
+  transform: translateY(-1px);
+}
+.classifier-page .score-comparison .score-row[aria-expanded="true"] {
+  background: #eaf1f9;
+  border-color: var(--um-blue);
+}
+.classifier-page .score-comparison .score-label {
+  gap: 9px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+.classifier-page .score-class-label {
+  display: inline;
+  line-height: 1.25;
+  font-size: clamp(13px, 1.9vh, 17px);
+  font-weight: 600;
+}
+.classifier-page .score-label small {
+  width: auto;
+  font-size: 10px;
+  font-weight: 500;
+  color: #49657a;
+  white-space: nowrap;
+}
+.classifier-page .score-value {
+  font-size: clamp(11px, 1.55vh, 14px);
+}
+.classifier-page .score-comparison .score-track {
+  height: 5px;
+  min-height: 4px;
+  border-color: #182a3d;
+  background: white;
+  box-shadow: none;
+}
+.classifier-page .score-track i {
+  transition: width 220ms ease;
+}
+
+/* A native modal keeps keyboard focus inside; only the content area scrolls. */
+#score-dialog {
+  width: min(800px, calc(100vw - 40px));
+  max-height: min(860px, 90dvh);
+  padding: 0;
+  border: 1px solid #cdd9e5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--page);
+}
+#score-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  animation: score-open 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#score-dialog::backdrop {
+  background: rgb(0 25 50 / 48%);
+  animation: score-backdrop 180ms ease;
+}
+#score-dialog > header {
+  padding: 22px 26px 20px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+#score-dialog h2 {
+  font-size: 27px;
+  letter-spacing: -0.025em;
+  color: var(--um-blue);
+  margin: 6px 0 0;
+}
+#score-dialog #close-score-dialog {
+  border-radius: 99px;
+  border: 1px solid #d6e0eb;
+  background: #f3f6fa;
+  padding: 9px 15px;
+  min-height: 38px;
+}
+#score-dialog #close-score-dialog:hover {
+  background: #e6eef6;
+}
+#score-dialog-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 26px;
+  scrollbar-width: thin;
+}
+#score-dialog-body > p:first-child {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+#score-dialog .explanation-totals {
+  border: 1px solid #dce5ee;
+  border-top: 3px solid var(--um-maize);
+  border-radius: 12px;
+  background: white;
+  padding: 18px;
+  font-size: 13px;
+}
+#score-dialog .explanation-totals strong {
+  margin-top: 6px;
+  font-size: 25px;
+}
+#score-dialog .explanation-question {
+  margin: 16px 0;
+  padding: 18px;
+  border-radius: 14px;
+  border-color: #dce5ee;
+  background: white;
+}
+#score-dialog .explanation-question h3 {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 8px 0 16px;
+}
+#score-dialog .answer-comparison {
+  font-size: 13px;
+}
+#score-dialog .answer-comparison th {
+  padding: 11px 10px;
+  background: #eef3f8;
+  color: var(--um-blue);
+  border-right-color: #dce5ee;
+}
+#score-dialog .answer-comparison td {
+  padding: 11px 10px;
+  border-color: #e5ebf2;
+  line-height: 1.5;
+}
+#score-dialog .question-total {
+  padding: 12px 0 0;
+  margin-top: 4px;
+  font-size: 13px;
+}
+#score-dialog > .hint {
+  padding: 14px 26px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  background: white;
+  font-size: 12px;
+}
+#score-dialog.is-closing {
+  animation: score-close 140ms ease-in forwards;
+}
+#score-dialog.is-closing::backdrop {
+  animation: score-backdrop-close 140ms ease-in forwards;
+}
+@keyframes score-open {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes score-close {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+@keyframes score-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes score-backdrop-close {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Short screens keep every diagnosis visible without squeezing the bars away. */
+@media (max-height: 760px) and (min-width: 821px) {
+  .classifier-page main {
+    padding: 10px 16px 12px;
+  }
+  .classifier-page .view-header {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+  .classifier-page .app-brand img {
+    width: 88px;
+    height: 56px;
+  }
+  .classifier-page .patient-strip {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .classifier-page .questionnaire-grid {
+    gap: 14px;
+  }
+  .classifier-page .question-panel {
+    padding: 18px;
+  }
+  .classifier-page .question-panel h2 {
+    margin: 18px 0;
+  }
+  .classifier-page .score-comparison .score-panel {
+    padding: 11px;
+  }
+  .classifier-page .score-comparison .score-panel h2 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .classifier-page .score-comparison #score-list {
+    gap: 3px;
+  }
+  .classifier-page .score-comparison .score-row {
+    padding: 2px 9px;
+  }
+  .classifier-page .score-class-label {
+    font-size: clamp(11px, 1.9vh, 14px);
+  }
+  .classifier-page .score-comparison .score-label {
+    margin-bottom: 4px;
+  }
+  .classifier-page .score-comparison .score-track {
+    height: 4px;
+  }
+}
+@media (max-width: 1200px) {
+  .classifier-page .view-header {
+    gap: 10px;
+  }
+  .classifier-page .view-header h1 {
+    font-size: 20px;
+  }
+  .classifier-page .viewer-switch button,
+  .classifier-page .viewer-switch .assignment-link {
+    padding: 9px 11px;
+  }
+}
+@media (max-width: 1000px) {
+  .classifier-page .questionnaire-grid {
+    grid-template-columns: minmax(300px, 1fr) minmax(330px, 370px);
+  }
+  .classifier-page .question-list-panel {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .classifier-page:not(.reviewing) {
+    height: auto;
+    overflow: auto;
+  }
+  .classifier-page:not(.reviewing) .window-shell,
+  .classifier-page:not(.reviewing) main,
+  .classifier-page:not(.reviewing) .view.active {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .classifier-page main {
+    padding: 14px;
+  }
+  .classifier-page .view-header {
+    flex-direction: row;
+    align-items: center;
+  }
+  .classifier-page .app-brand img {
+    width: 84px;
+    height: 54px;
+  }
+  .classifier-page .app-brand h1 {
+    font-size: 20px;
+  }
+  .classifier-page .viewer-switch {
+    flex-wrap: wrap;
+    align-self: auto;
+  }
+  .classifier-page .header-actions {
+    margin-left: 0;
+  }
+  .classifier-page .patient-strip {
+    gap: 10px;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 12px;
+  }
+  .classifier-page .patient-strip .case-detail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+  .classifier-page .questionnaire-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .classifier-page .question-panel {
+    height: min(650px, 80dvh);
+    min-height: 420px;
+    padding: 20px;
+  }
+  .classifier-page .score-comparison {
+    min-height: 0;
+  }
+  .classifier-page .score-comparison .score-panel {
+    min-height: 0;
+    padding: 18px;
+    overflow: visible;
+  }
+  .classifier-page .score-comparison #score-list {
+    grid-auto-rows: auto;
+    gap: 9px;
+  }
+  .classifier-page .score-comparison .score-row {
+    padding: 13px;
+  }
+  .classifier-page .score-class-label {
+    font-size: 16px;
+  }
+  .classifier-page .score-comparison .score-track {
+    height: 5px;
+  }
+  #score-dialog {
+    width: calc(100vw - 24px);
+    max-height: 92dvh;
+    border-radius: 19px;
+  }
+  #score-dialog > header {
+    padding: 18px;
+  }
+  #score-dialog h2 {
+    font-size: 23px;
+  }
+  #score-dialog-body {
+    padding: 16px;
+  }
+  #score-dialog .explanation-question {
+    padding: 12px;
+  }
+  #score-dialog > .hint {
+    padding: 12px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .classifier-page button,
+  .classifier-page .choice,
+  .classifier-page .score-track i {
+    transition: none !important;
+  }
+  .classifier-page .score-comparison .score-row:hover {
+    transform: none;
+  }
+  #score-dialog[open],
+  #score-dialog::backdrop {
+    animation: none !important;
+  }
+}

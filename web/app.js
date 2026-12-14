@@ -94,7 +94,7 @@
     elements.list.innerHTML = visibleQuestions()
       .map(
         (question, index) =>
-          `<button class="question-link ${index === state.current ? "active" : ""} ${isAnswered(question) ? "answered" : ""}" data-index="${index}"><span>${isAnswered(question) ? "✓" : "○"}</span><b class="${hasScoringEffect(question.id) ? "question-scored" : "question-unscored"}" title="${hasScoringEffect(question.id) ? "Affects at least one class" : "No scoring effect"}">${String(index + 1).padStart(2, "0")}</b><em>${escapeHtml(question.prompt)}</em></button>`,
+          `<button class="question-link ${index === state.current ? "active" : ""} ${isAnswered(question) ? "answered" : ""}" data-index="${index}" title="${escapeHtml(question.prompt)}" ${index === state.current ? 'aria-current="step"' : ""}><span>${isAnswered(question) ? "✓" : "○"}</span><b class="${hasScoringEffect(question.id) ? "question-scored" : "question-unscored"}" title="${hasScoringEffect(question.id) ? "Affects at least one class" : "No scoring effect"}">${String(index + 1).padStart(2, "0")}</b><em>${escapeHtml(window.NEBULA_QUESTION_LABELS?.[question.id] || question.prompt)}</em></button>`,
       )
       .join("");
     elements.list
@@ -154,7 +154,7 @@
     byId("score-list").innerHTML = ranked
       .map(
         ([c, v]) =>
-          `<button type="button" class="score-row score-button" data-model="points" data-category="${escapeHtml(c)}" aria-label="Explain ${escapeHtml(c)} points"><div class="score-label"><span class="score-class-label">${escapeHtml(c)}${(state.recorded || []).includes(c) ? "<small> ✓ Recorded</small>" : ""}</span><span><b class="score-value ${v.points > 0 ? "positive" : v.points < 0 ? "negative" : "zero"}">${v.points >= 0 ? "+" : ""}${Number(v.points.toFixed(3))} pts</b></span></div><div class="score-track" aria-hidden="true"><i class="${v.points < 0 ? "negative" : "positive"}" style="width:${(Math.abs(v.points) / scale) * 50}%"></i></div></button>`,
+          `<button type="button" class="score-row score-button" data-model="points" data-category="${escapeHtml(c)}" aria-haspopup="dialog" aria-controls="score-dialog" aria-expanded="false" aria-label="Explain ${escapeHtml(c)} points"><div class="score-label"><span class="score-class-label">${escapeHtml(c)}${(state.recorded || []).includes(c) ? "<small> ✓ Recorded</small>" : ""}</span><span><b class="score-value ${v.points > 0 ? "positive" : v.points < 0 ? "negative" : "zero"}">${v.points >= 0 ? "+" : ""}${Number(v.points.toFixed(3))} pts</b></span></div><div class="score-track" aria-hidden="true"><i class="${v.points < 0 ? "negative" : "positive"}" style="width:${(Math.abs(v.points) / scale) * 50}%"></i></div></button>`,
       )
       .join("");
     document.dispatchEvent(new CustomEvent("nebula:change"));

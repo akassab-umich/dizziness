@@ -17,7 +17,8 @@
       );
   const dialog = byId("score-dialog");
   let openCategory = null,
-    openModel = "default";
+    openModel = "default",
+    closing = false;
   function explain(category, model = openModel) {
     openCategory = category;
     openModel = model;
@@ -32,22 +33,46 @@
     byId("score-dialog-body").innerHTML =
       `<p>${escapeHtml(s.model)}</p>` +
       window.NebulaScoreExplanation.render(explanation);
-    if (!dialog.open) dialog.showModal();
+    for (const button of byId("score-list").querySelectorAll("[data-category]"))
+      button.setAttribute(
+        "aria-expanded",
+        String(button.dataset.category === category),
+      );
+    if (!dialog.open) {
+      dialog.classList.remove("is-closing");
+      dialog.showModal();
+    }
   }
   for (const id of ["score-list"])
     byId(id).addEventListener("click", (e) => {
       const b = e.target.closest("[data-category]");
       if (b) explain(b.dataset.category, b.dataset.model);
     });
-  byId("close-score-dialog").addEventListener("click", () => {
-    openCategory = null;
+  async function closeExplanation() {
+    if (closing || !dialog.open) return;
+    closing = true;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dialog.classList.add("is-closing");
+      await Promise.race([
+        new Promise((resolve) =>
+          dialog.addEventListener("animationend", resolve, { once: true }),
+        ),
+        new Promise((resolve) => setTimeout(resolve, 180)),
+      ]);
+    }
     dialog.close();
-  });
-  dialog.addEventListener("cancel", () => {
-    openCategory = null;
+  }
+  byId("close-score-dialog").addEventListener("click", closeExplanation);
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeExplanation();
   });
   dialog.addEventListener("close", () => {
     openCategory = null;
+    closing = false;
+    dialog.classList.remove("is-closing");
+    for (const button of byId("score-list").querySelectorAll("[data-category]"))
+      button.setAttribute("aria-expanded", "false");
   });
   document.addEventListener("nebula:change", () => {
     if (openCategory && dialog.open) explain(openCategory);
