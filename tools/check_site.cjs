@@ -56,6 +56,57 @@ assert.throws(
   /no diagnosis with current scoring rules/,
 );
 
+// Typed responses must survive case export/import without changing any score.
+const caseAnswers = {
+  259356: "dizziness",
+  259360: "2026-12-01",
+  259423: 'Example text with <tags> & "quotes".\nSecond line.',
+  260450: ["certain foods"],
+  260606: "Example food",
+  260607: "Hidden beverage response",
+};
+const imported = importer.parse(
+  {
+    format: "nebula-patient-case",
+    patient: { anonymous_id: "SYNTHETIC-EXAMPLE" },
+    answers: caseAnswers,
+  },
+  window.NEBULA_DATA.questions,
+);
+const restored = scoring.sanitize(
+  imported.answers,
+  window.NEBULA_DATA.questions,
+);
+const { 260607: hidden, ...visibleAnswers } = caseAnswers;
+assert.deepEqual(restored, visibleAnswers);
+assert.deepEqual(
+  scoring.score(window.NEBULA_BANDS.rules, restored),
+  scoring.score(window.NEBULA_BANDS.rules, {
+    259356: "dizziness",
+    260450: ["certain foods"],
+  }),
+);
+const textQuestion = window.NEBULA_DATA.questions.find(
+  (q) => q.id === "259423",
+);
+assert.equal(
+  importer.parse(
+    {
+      ...synthetic,
+      Responses: [{ Question: textQuestion.prompt, Answers: ["Example text"] }],
+    },
+    window.NEBULA_DATA.questions,
+  ).answers[textQuestion.id],
+  "Example text",
+);
+assert.deepEqual(
+  scoring.sanitize({ 259423: { invalid: true } }, window.NEBULA_DATA.questions),
+  {},
+);
+console.log(
+  "PASS: typed case responses round-trip, respect visibility and do not change points.",
+);
+
 const questionKinds = new Map(
   window.NEBULA_DATA.questions.map((question) => [question.id, question.kind]),
 );

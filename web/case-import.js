@@ -26,6 +26,15 @@
     ) {
       const answers = {};
       for (const q of questions) {
+        const raw = value.answers[q.id];
+        if (
+          ["text", "date", "numeric"].includes(q.kind) &&
+          ["string", "number"].includes(typeof raw) &&
+          String(raw).trim()
+        ) {
+          answers[q.id] = String(raw);
+          continue;
+        }
         const values = [value.answers[q.id]].flat().filter((v) => v != null);
         if (
           q.options &&
@@ -72,9 +81,17 @@
     };
     for (const response of value.Responses) {
       const q = byPrompt.get(norm(response.Question));
-      if (!q || !["single", "multi"].includes(q.kind)) continue;
+      if (!q) continue;
       if (!Array.isArray(response.Answers))
         throw Error("Invalid Answers list.");
+      if (q.kind === "text") {
+        const text = response.Answers.filter(
+          (answer) => typeof answer === "string" && answer.trim(),
+        ).join("\n");
+        if (text) answers[q.id] = text;
+        continue;
+      }
+      if (!["single", "multi"].includes(q.kind)) continue;
       const options = [];
       for (const raw of response.Answers) {
         const key = norm(raw),

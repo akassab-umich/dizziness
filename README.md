@@ -24,6 +24,8 @@ Open http://127.0.0.1:8765/. Use the project access code. You can answer questio
 
 Short question-navigation topics live in `web/question-labels.js`; the full prompt remains available on hover and in the questionnaire. Labels wrap instead of being truncated.
 
+Question numbers start black, turn green when answered, and turn red when passed without an answer. Starting a new questionnaire or importing a case resets the skipped-question history. Free-text questions accept blank or typed responses; text is included in case exports and restored on import, but has no model scoring rules.
+
 The classifier layout is in `web/classifier.css`, scoped to the main page so Assignment styling stays independent. Diagnosis cards open a rounded, animated native dialog; Escape and the close button restore focus to the selected class. Reduced-motion preferences disable the animation.
 
 Start with `web/app.js` to understand question navigation and scoring. `web/case-import.js` maps patient JSON into answers. `web/model-core.js` computes points. `web/research.js` builds the explanation dialogs. `web/question-viewer.js` handles the second viewer.

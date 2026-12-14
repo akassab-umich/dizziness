@@ -16,7 +16,7 @@
       .replace(/[^a-z0-9]+/g, " ")
       .trim();
   const questions = clone(defaults.questions);
-  const state = { current: 0, answers: {} };
+  const state = { current: 0, answers: {}, skipped: new Set() };
 
   const gate = byId("access-gate"),
     accessForm = byId("access-form"),
@@ -62,9 +62,7 @@
       .replaceAll("'", "&#039;");
   const isAnswered = (question) => {
     const value = state.answers[question.id];
-    return Array.isArray(value)
-      ? value.length > 0
-      : value !== undefined && value !== null && value !== "";
+    return Array.isArray(value) ? value.length > 0 : clean(value) !== "";
   };
   const answerValues = (value) =>
     Array.isArray(value)
@@ -83,19 +81,24 @@
     state.current = Math.max(0, Math.min(state.current, visible.length - 1));
     return visible[state.current];
   };
-  const hasScoringEffect = (id) =>
-    activeRules().some(
-      (rule) =>
-        rule.weight !== 0 &&
-        (rule.questionId === id || rule.unless?.questionId === id),
-    );
+  const questionStatus = (question) =>
+    isAnswered(question)
+      ? "answered"
+      : state.skipped.has(question.id)
+        ? "skipped"
+        : "unanswered";
+  const statusLabels = {
+    answered: "Answered",
+    skipped: "Skipped — not answered",
+    unanswered: "Not answered",
+  };
 
   function renderQuestionList() {
     elements.list.innerHTML = visibleQuestions()
-      .map(
-        (question, index) =>
-          `<button class="question-link ${index === state.current ? "active" : ""} ${isAnswered(question) ? "answered" : ""}" data-index="${index}" title="${escapeHtml(question.prompt)}" ${index === state.current ? 'aria-current="step"' : ""}><span>${isAnswered(question) ? "✓" : "○"}</span><b class="${hasScoringEffect(question.id) ? "question-scored" : "question-unscored"}" title="${hasScoringEffect(question.id) ? "Affects at least one class" : "No scoring effect"}">${String(index + 1).padStart(2, "0")}</b><em>${escapeHtml(window.NEBULA_QUESTION_LABELS?.[question.id] || question.prompt)}</em></button>`,
-      )
+      .map((question, index) => {
+        const status = questionStatus(question);
+        return `<button class="question-link ${index === state.current ? "active" : ""} ${status}" data-index="${index}" title="${escapeHtml(question.prompt)}" ${index === state.current ? 'aria-current="step"' : ""}><span>${status === "answered" ? "✓" : "○"}</span><b class="question-number ${status}" title="${statusLabels[status]}">${String(index + 1).padStart(2, "0")}</b><em>${escapeHtml(window.NEBULA_QUESTION_LABELS?.[question.id] || question.prompt)}</em></button>`;
+      })
       .join("");
     elements.list
       .querySelector(".active")
@@ -115,23 +118,17 @@
         .join("");
     }
     if (question.kind === "date")
-      return `<input class="free-answer" type="date" value="${escapeHtml(value || "")}">`;
+      return `<input class="free-answer" type="date" aria-label="${escapeHtml(question.prompt)}" value="${escapeHtml(value || "")}">`;
     if (question.kind === "numeric")
-      return `<input class="free-answer" type="number" min="0" value="${escapeHtml(value ?? "")}" placeholder="Not answered">`;
-    return `<p class="text-unavailable-note">(Note from Ali: Current model cannot process text, so I removed this box.)</p>`;
+      return `<input class="free-answer" type="number" min="0" aria-label="${escapeHtml(question.prompt)}" value="${escapeHtml(value ?? "")}">`;
+    return `<textarea class="free-answer" rows="4" aria-label="${escapeHtml(question.prompt)}">${escapeHtml(value || "")}</textarea>`;
   }
   function renderQuestion() {
     const visible = visibleQuestions(),
-      question = currentQuestion(),
-      answered = isAnswered(question);
+      question = currentQuestion();
     elements.meta.textContent = `Question ${state.current + 1} of ${visible.length}  |  ID ${question.id}`;
-    elements.answerState.textContent =
-      question.kind === "text"
-        ? "No response required"
-        : answered
-          ? "Answered"
-          : "Not answered";
-    elements.clearAnswer.disabled = question.kind === "text";
+    elements.answerState.textContent = statusLabels[questionStatus(question)];
+    elements.clearAnswer.disabled = !isAnswered(question);
     elements.prompt.textContent = question.prompt;
     elements.options.innerHTML = inputMarkup(
       question,
@@ -184,10 +181,30 @@
     questions
       .filter((item) => item.showWhen && !conditionMet(item))
       .forEach((item) => delete state.answers[item.id]);
+    if (target.matches(".free-answer")) {
+      // Keep the input mounted so typing does not lose focus or the caret.
+      elements.answerState.textContent = statusLabels[questionStatus(question)];
+      elements.clearAnswer.disabled = !isAnswered(question);
+      renderQuestionList();
+      renderScores();
+    } else renderQuestion();
+  }
+  function navigateTo(index) {
+    const visible = visibleQuestions();
+    const next = Math.max(0, Math.min(index, visible.length - 1));
+    if (next === state.current) return;
+    // Jumping ahead also marks the intervening questions as skipped.
+    const passed =
+      next > state.current
+        ? visible.slice(state.current, next)
+        : [currentQuestion()];
+    passed.forEach((question) => state.skipped.add(question.id));
+    state.current = next;
     renderQuestion();
   }
   function resetQuestionnaire() {
     state.answers = {};
+    state.skipped.clear();
     state.current = 0;
     state.recorded = [];
     state.sources = [];
@@ -255,10 +272,7 @@
 
   elements.list.addEventListener("click", (event) => {
     const button = event.target.closest("[data-index]");
-    if (button) {
-      state.current = Number(button.dataset.index);
-      renderQuestion();
-    }
+    if (button) navigateTo(Number(button.dataset.index));
   });
   elements.options.addEventListener("change", (event) =>
     setAnswerFromControl(event.target),
@@ -268,12 +282,10 @@
       setAnswerFromControl(event.target);
   });
   elements.previous.addEventListener("click", () => {
-    state.current = Math.max(0, state.current - 1);
-    renderQuestion();
+    navigateTo(state.current - 1);
   });
   elements.next.addEventListener("click", () => {
-    state.current = Math.min(visibleQuestions().length - 1, state.current + 1);
-    renderQuestion();
+    navigateTo(state.current + 1);
   });
   elements.clearAnswer.addEventListener("click", () => {
     delete state.answers[currentQuestion().id];
@@ -285,9 +297,10 @@
   byId("new-questionnaire").addEventListener("click", resetQuestionnaire);
   byId("export-json").addEventListener("click", exportCase);
   window.NebulaApp = {
-    hasScoringEffect,
+    questionStatus,
     loadCase: (value) => {
       state.answers = window.NebulaModel.sanitize(value.answers, questions);
+      state.skipped.clear();
       state.current = 0;
       state.loadedCaseId = value.caseId;
       state.recorded = value.recorded;

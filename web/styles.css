@@ -717,10 +717,13 @@ summary {
 .question-link b {
   font-weight: 600;
 }
-.question-scored {
+.question-number {
+  color: #000;
+}
+.question-number.answered {
   color: #067a3c;
 }
-.question-unscored {
+.question-number.skipped {
   color: #c5161d;
 }
 .question-link em {
@@ -791,11 +794,6 @@ summary {
 }
 .free-answer {
   width: 100%;
-}
-.text-unavailable-note {
-  color: #b03030;
-  line-height: 1.5;
-  margin: 0;
 }
 .question-controls {
   display: grid;

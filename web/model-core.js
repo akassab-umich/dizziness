@@ -54,6 +54,19 @@
     for (const q of questions) {
       const v = answers[q.id],
         vv = Array.isArray(v) ? v : [v];
+      if (["text", "date", "numeric"].includes(q.kind)) {
+        if (!["string", "number"].includes(typeof v) || !String(v).trim())
+          continue;
+        if (q.kind === "date" && !/^\d{4}-\d{2}-\d{2}$/.test(String(v)))
+          continue;
+        if (
+          q.kind === "numeric" &&
+          (!Number.isFinite(Number(v)) || Number(v) < 0)
+        )
+          continue;
+        result[q.id] = String(v);
+        continue;
+      }
       if (
         !["single", "multi"].includes(q.kind) ||
         !vv.length ||
